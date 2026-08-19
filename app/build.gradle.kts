@@ -1,5 +1,6 @@
 import java.text.SimpleDateFormat
 import java.util.Date
+import java.util.Properties
 
 plugins {
     alias(libs.plugins.com.android.application)
@@ -9,7 +10,13 @@ plugins {
 }
 
 android {
-    namespace = "com.messege.alarmbot"
+    namespace = "com.message.alarmbot"
+
+    val localProperties = Properties().apply {
+        val file = rootProject.file("local.properties")
+        if (file.exists()) file.inputStream().use(::load)
+    }
+    val geminiApiKey = localProperties.getProperty("GEMINI_API_KEY").orEmpty()
 
     compileSdk = libs.versions.compileSdk.get().toInt()
     defaultConfig {
@@ -38,6 +45,7 @@ android {
         versionName = "1.0.0"
         setProperty("archivesBaseName", "AlarmBot_${versionName}_$code")
         vectorDrawables.useSupportLibrary = true
+        buildConfigField("String", "GEMINI_API_KEY", "\"${geminiApiKey.replace("\\", "\\\\").replace("\"", "\\\"")}\"")
     }
 
     buildTypes {
@@ -52,9 +60,7 @@ android {
         }
     }
 
-    buildFeatures {
-        compose = true
-    }
+    buildFeatures { compose = true }
     composeOptions {
         kotlinCompilerExtensionVersion = libs.versions.kotlinCompilerExtensionVersion.get()
     }
@@ -78,4 +84,10 @@ dependencies {
 
     implementation(libs.work.runtime)
     implementation(libs.generativeai)
+}
+
+kapt {
+    arguments {
+        arg("room.schemaLocation", "$projectDir/schemas")
+    }
 }

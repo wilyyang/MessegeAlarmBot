@@ -11,7 +11,7 @@
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
 
     <application
-        android:name=".app.AlarmBotApplication"
+        android:name=".AlarmBotApplication"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -22,7 +22,7 @@
         android:theme="@style/Theme.MessegeAlarmBot">
 
         <activity
-            android:name=".app.MainActivity"
+            android:name=".ui.MainActivity"
             android:exported="true"
             android:theme="@style/Theme.MessegeAlarmBot">
             <intent-filter>
@@ -33,7 +33,7 @@
         </activity>
 
         <service
-            android:name=".app.AlarmBotNotificationListenerService"
+            android:name=".service.AlarmBotNotificationListenerService"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
             android:foregroundServiceType="dataSync"
             android:exported="false">
@@ -42,6 +42,7 @@
                 <action android:name="android.service.notification.NotificationListenerService" />
             </intent-filter>
         </service>
+
     </application>
 
 </manifest>

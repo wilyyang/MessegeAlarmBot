@@ -19,6 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "MessegeAlarmBot"
+rootProject.name = "MessageAlarmBot"
 include(":app")
- 
