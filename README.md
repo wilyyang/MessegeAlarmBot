@@ -17,16 +17,21 @@ Gradle은 이 값을 `BuildConfig.GEMINI_API_KEY`로 전달합니다. 키가 비
 
 ## 구조
 
-- `service`: 알림 서비스, 명령 엔진, 기능 핸들러, 카카오 데이터 소스, 예약 작업
-- `ui`: 서비스 상태·설정·실시간 로그 대시보드
+- `notification`: 알림 수신 진입점 (NotificationListenerService, 알림 파싱, WorkManager 예약)
+- `kakao`: 카카오톡 사설 DB 직접 관찰 + 복호화
+- `engine`: 명령 처리 엔진 (CommandProcessor/CommandExecutor, 메시지 라우팅, usecase)
+- `exec`: 실제 shell(su) 프로세스를 실행하는 코드만 모아둔 곳 — 단순 텍스트 응답과 명확히 분리
+- `feature`: 채팅방 명령어 기능 단위 (common/bot/point/topic/party/media/quiz/mafia)
+- `scheduler`: WorkManager 워커 (매일/매주 정산, 퀴즈 시작·종료 브로드캐스트)
 - `storage`: Room 데이터베이스
+- `timing`: 카운트다운 타이머, 날짜 포맷
 - `diagnostics`: 화면과 Logcat을 함께 지원하는 진단 로거
-- `model`: 서비스 전반에서 공유하는 값 객체
-- `system`: privileged system app 권한 허용 목록과 배포 안내
+- `model`: 앱 전반에서 공유하는 값 객체
+- `ui`: 서비스 상태·설정·실시간 로그 대시보드
 
 ## 시스템 앱 배포
 
-일반 APK 설치만으로는 시스템 앱이 되지 않습니다. 플랫폼 서명과 `/system/priv-app` 또는 `/product/priv-app` 배치 절차는 [`system/README.md`](system/README.md)를 따르세요.
+일반 APK 설치만으로는 시스템 앱이 되지 않습니다. 플랫폼 서명과 `/system/priv-app` 또는 `/product/priv-app` 배치 절차 문서는 아직 이 저장소에 없습니다 (별도 정리 필요).
 
 ## 유튜브 재생목록 명령
 

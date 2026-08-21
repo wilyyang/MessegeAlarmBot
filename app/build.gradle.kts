@@ -10,7 +10,7 @@ plugins {
 }
 
 android {
-    namespace = "com.message.alarmbot"
+    namespace = "com.alarmbot"
 
     val localProperties = Properties().apply {
         val file = rootProject.file("local.properties")
