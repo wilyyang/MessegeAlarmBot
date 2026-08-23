@@ -6,7 +6,6 @@ import android.os.Environment
 import android.os.PowerManager
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,27 +13,19 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AssistChip
-import androidx.compose.material3.Card
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
-import androidx.compose.material3.Tab
-import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -43,16 +34,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import com.alarmbot.diagnostics.logging.LogEntry
-import com.alarmbot.diagnostics.logging.Logger
 
-private const val DEFAULT_GROUP_1_KEY = 18491409799575271L
-private const val DEFAULT_GROUP_2_KEY = 18491409799575271L
-private const val DEFAULT_ADMIN_KEY = 18491797726681843L
-private const val DEFAULT_SUPER_ADMIN_ME = 5580455918109658288L
+private const val DEFAULT_GROUP_1_KEY = 18492127121073519L
+private const val DEFAULT_GROUP_2_KEY = 18492127121073519L
+private const val DEFAULT_ADMIN_KEY = 18492127876140416L
+private const val DEFAULT_SUPER_ADMIN_ME = 5649562068227457235L
 
 @Volatile var GROUP_1_KEY_APPLIED: Long = DEFAULT_GROUP_1_KEY
 @Volatile var GROUP_2_KEY_APPLIED: Long = DEFAULT_GROUP_2_KEY
@@ -63,22 +51,13 @@ val lastMessages = mutableStateListOf<String>()
 
 @Composable
 fun AlarmBotDashboard() {
-    var selectedTab by rememberSaveable { mutableIntStateOf(0) }
-
     Scaffold { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
             Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
                 Text("Message Alarm Bot", style = MaterialTheme.typography.headlineSmall)
                 Text("시스템 통합 및 실시간 진단", style = MaterialTheme.typography.bodySmall)
             }
-            TabRow(selectedTabIndex = selectedTab) {
-                Tab(selectedTab == 0, { selectedTab = 0 }, text = { Text("상태·설정") })
-                Tab(selectedTab == 1, { selectedTab = 1 }, text = { Text("실시간 로그") })
-            }
-            when (selectedTab) {
-                0 -> ConfigurationPanel()
-                else -> LogPanel()
-            }
+            ConfigurationPanel()
         }
     }
 }
@@ -130,44 +109,6 @@ private fun ConfigurationPanel() {
             lastMessages.take(10).forEach { message -> Text(message, style = MaterialTheme.typography.bodySmall) }
         }
         Spacer(Modifier.height(24.dp))
-    }
-}
-
-@Composable
-private fun LogPanel() {
-    val entries by Logger.entries.collectAsState()
-
-    Column(Modifier.fillMaxSize()) {
-        Row(
-            Modifier.fillMaxWidth().padding(12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text("${entries.size} / 500", modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelLarge)
-            OutlinedButton(onClick = Logger::clear) { Text("로그 지우기") }
-        }
-        HorizontalDivider()
-        if (entries.isEmpty()) {
-            Text("아직 기록된 로그가 없습니다.", Modifier.padding(20.dp), style = MaterialTheme.typography.bodyMedium)
-        } else {
-            LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                reverseLayout = true,
-                contentPadding = PaddingValues(12.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                items(entries.asReversed(), key = LogEntry::id) { entry ->
-                    Card(Modifier.fillMaxWidth()) {
-                        Column(Modifier.padding(10.dp)) {
-                            Text(
-                                "${entry.formattedTime()}  ${entry.level}/${entry.tag}",
-                                style = MaterialTheme.typography.labelSmall,
-                            )
-                            Text(entry.message, fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.bodySmall)
-                        }
-                    }
-                }
-            }
-        }
     }
 }
 
