@@ -1,12 +1,12 @@
-package com.alarmbot.kakao
+package com.alarmbot.core.kakao
 
 import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
 import com.google.gson.Gson
 import com.alarmbot.engine.model.Message
-import com.alarmbot.kakao.model.ChatLog
-import com.alarmbot.kakao.model.ChatMetadata
-import com.alarmbot.diagnostics.logging.Logger
+import com.alarmbot.core.kakao.model.ChatLog
+import com.alarmbot.core.kakao.model.ChatMetadata
+import com.alarmbot.util.logging.Logger
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job

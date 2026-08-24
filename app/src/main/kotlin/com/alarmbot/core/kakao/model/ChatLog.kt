@@ -1,4 +1,4 @@
-package com.alarmbot.kakao.model
+package com.alarmbot.core.kakao.model
 
 import com.google.gson.Gson
 import com.alarmbot.engine.model.Message

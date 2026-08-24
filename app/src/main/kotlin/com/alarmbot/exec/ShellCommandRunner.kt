@@ -1,6 +1,6 @@
 package com.alarmbot.exec
 
-import com.alarmbot.diagnostics.logging.Logger
+import com.alarmbot.util.logging.Logger
 
 /** 실제 su/shell 프로세스를 실행하는 코드는 이 파일에만 있다. (단순 텍스트 응답과 구분) */
 object ShellCommandRunner {

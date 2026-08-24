@@ -4,7 +4,7 @@ import com.alarmbot.model.FOLDING_TEXT
 import com.alarmbot.model.Rank
 import com.alarmbot.storage.database.topic.model.TopicData
 import com.alarmbot.storage.database.topic.model.TopicReplyData
-import com.alarmbot.timing.toTimeFormatDate
+import com.alarmbot.util.timing.toTimeFormatDate
 
 object TopicMessages {
     const val NO_TOPICS = "등록된 주제가 없습니다."

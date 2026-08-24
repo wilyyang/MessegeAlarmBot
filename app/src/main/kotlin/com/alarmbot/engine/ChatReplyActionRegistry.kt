@@ -13,7 +13,7 @@ import com.alarmbot.engine.model.Command
 import com.alarmbot.engine.model.Group1RoomTextResponse
 import com.alarmbot.engine.model.Group2RoomTextResponse
 import com.alarmbot.engine.model.IndividualRoomTextResponse
-import com.alarmbot.diagnostics.logging.Logger
+import com.alarmbot.util.logging.Logger
 
 /** Owns Kakao notification reply actions and knows how to route text commands. */
 class ChatReplyActionRegistry(private val context: Context) {

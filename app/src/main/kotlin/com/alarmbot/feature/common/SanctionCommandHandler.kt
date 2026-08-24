@@ -3,7 +3,7 @@ package com.alarmbot.feature.common
 import com.alarmbot.engine.model.Command
 import com.alarmbot.engine.model.Group1RoomTextResponse
 import com.alarmbot.engine.model.Message
-import com.alarmbot.timing.toTimeFormatDate
+import com.alarmbot.util.timing.toTimeFormatDate
 import com.alarmbot.storage.database.member.dao.MemberDatabaseDao
 import com.alarmbot.storage.database.member.model.SanctionData
 import kotlinx.coroutines.channels.Channel

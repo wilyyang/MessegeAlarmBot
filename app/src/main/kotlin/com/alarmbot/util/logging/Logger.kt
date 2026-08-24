@@ -1,6 +1,7 @@
-package com.alarmbot.diagnostics.logging
+package com.alarmbot.util.logging
 
 import android.util.Log
+import kotlin.reflect.KProperty1
 
 private const val MAX_DUMP_LENGTH = 300
 
@@ -52,7 +53,7 @@ object Logger {
 
             // 속성 탐색
             value::class.members
-                .filterIsInstance<kotlin.reflect.KProperty1<Any, *>>()
+                .filterIsInstance<KProperty1<Any, *>>()
                 .forEach { property ->
                     // 속성 이름
                     append("${property.name}= ")

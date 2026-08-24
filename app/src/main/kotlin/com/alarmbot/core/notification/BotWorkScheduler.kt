@@ -1,11 +1,11 @@
-package com.alarmbot.notification
+package com.alarmbot.core.notification
 
 import android.content.Context
 import androidx.work.ExistingWorkPolicy
 import androidx.work.ListenableWorker
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
-import com.alarmbot.diagnostics.logging.Logger
+import com.alarmbot.util.logging.Logger
 import com.alarmbot.scheduler.MemberLikeWeeklyRankingWorker
 import com.alarmbot.scheduler.MemberPointResetWorker
 import com.alarmbot.scheduler.DailyNewsWorker

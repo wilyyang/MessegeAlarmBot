@@ -16,12 +16,13 @@ import com.alarmbot.feature.point.PointContent
 import com.alarmbot.feature.quiz.QuizContent
 import com.alarmbot.feature.topic.TopicContent
 import com.alarmbot.feature.media.MediaContent
-import com.alarmbot.kakao.ChatLogsObserver
-import com.alarmbot.kakao.ChatMembersObserver
+import com.alarmbot.core.kakao.ChatLogsObserver
+import com.alarmbot.core.kakao.ChatMembersObserver
 import com.alarmbot.storage.database.member.dao.MemberDatabaseDao
 import com.alarmbot.storage.database.party.dao.PartyDatabaseDao
 import com.alarmbot.storage.database.quiz.dao.QuizDatabaseDao
 import com.alarmbot.storage.database.topic.dao.TopicDatabaseDao
+import com.alarmbot.util.logging.Logger
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -119,7 +120,7 @@ class CommandProcessor(
                     }
                     observer.observeChatLogs().collect(messageEventProcessor::process)
                 } catch (error: Throwable) {
-                    com.alarmbot.diagnostics.logging.Logger.e(
+                    Logger.e(
                         "[kakao.db] 메시지 감시 재시도: ${error::class.simpleName}: ${error.message}"
                     )
                     delay(3000.milliseconds)

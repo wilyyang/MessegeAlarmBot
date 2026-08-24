@@ -14,7 +14,7 @@ import com.alarmbot.storage.database.member.dao.MemberDatabaseDao
 import com.alarmbot.engine.model.Command
 import com.alarmbot.engine.model.Group1RoomTextResponse
 import com.alarmbot.engine.model.Message
-import com.alarmbot.diagnostics.logging.Logger
+import com.alarmbot.util.logging.Logger
 import kotlinx.coroutines.channels.Channel
 
 class BotContent(

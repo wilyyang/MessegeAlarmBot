@@ -5,7 +5,7 @@ import com.alarmbot.engine.usecase.PartyInfo
 import com.alarmbot.storage.database.member.model.MemberData
 import com.alarmbot.storage.database.party.model.PartyData
 import com.alarmbot.storage.database.party.model.PartyRuleData
-import com.alarmbot.timing.toTimeFormatDate
+import com.alarmbot.util.timing.toTimeFormatDate
 
 object PartyMessages {
     const val INVALID_FORMAT = "입력 텍스트가 올바르지 않습니다."

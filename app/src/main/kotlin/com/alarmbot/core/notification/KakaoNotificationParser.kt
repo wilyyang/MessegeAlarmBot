@@ -1,4 +1,4 @@
-package com.alarmbot.notification
+package com.alarmbot.core.notification
 
 import android.app.Notification
 import android.app.Person

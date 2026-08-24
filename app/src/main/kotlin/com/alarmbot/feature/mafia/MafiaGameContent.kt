@@ -1,8 +1,8 @@
 package com.alarmbot.feature.mafia
 
 import com.alarmbot.feature.MessageHandler
-import com.alarmbot.timing.TimedTask
-import com.alarmbot.timing.CountdownTimer
+import com.alarmbot.util.timing.TimedTask
+import com.alarmbot.util.timing.CountdownTimer
 import com.alarmbot.model.*
 import com.alarmbot.engine.model.Command
 import com.alarmbot.engine.model.IndividualRoomTextResponse
@@ -12,11 +12,9 @@ import com.alarmbot.feature.mafia.MafiaMessages.GAME_NOT_START_MORE_PLAYER
 import com.alarmbot.feature.mafia.MafiaMessages.KILL_RESULT_NOT
 import com.alarmbot.feature.mafia.MafiaMessages.MAGICIAN_GET_YOUR_JOB
 import com.alarmbot.feature.mafia.MafiaMessages.VOTE_RESULT_NOT
-import com.alarmbot.engine.model.DELAY_DEFAULT
-import com.alarmbot.engine.model.Group1RoomTextResponse
 import com.alarmbot.engine.model.Group2RoomTextResponse
 import com.alarmbot.engine.model.None
-import com.alarmbot.diagnostics.logging.Logger
+import com.alarmbot.util.logging.Logger
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay

@@ -1,4 +1,4 @@
-package com.alarmbot.kakao.model
+package com.alarmbot.core.kakao.model
 
 data class ChatMember(
     val userId: Long,

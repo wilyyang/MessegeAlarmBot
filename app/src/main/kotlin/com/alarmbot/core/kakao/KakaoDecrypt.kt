@@ -1,4 +1,4 @@
-package com.alarmbot.kakao
+package com.alarmbot.core.kakao
 
 import java.security.MessageDigest
 import java.util.Base64

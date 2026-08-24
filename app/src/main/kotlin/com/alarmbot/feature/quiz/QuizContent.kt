@@ -9,7 +9,7 @@ import com.alarmbot.model.ChatRoomType
 import com.alarmbot.storage.database.member.dao.MemberDatabaseDao
 import com.alarmbot.storage.database.quiz.dao.QuizDatabaseDao
 import com.alarmbot.storage.database.quiz.model.QuizData
-import com.alarmbot.timing.toTimeFormatDate
+import com.alarmbot.util.timing.toTimeFormatDate
 import kotlinx.coroutines.channels.Channel
 
 class QuizContent(

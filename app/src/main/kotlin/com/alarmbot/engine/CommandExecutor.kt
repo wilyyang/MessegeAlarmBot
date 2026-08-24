@@ -3,7 +3,7 @@ package com.alarmbot.engine
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import com.alarmbot.diagnostics.logging.Logger
+import com.alarmbot.util.logging.Logger
 import com.alarmbot.model.ChatRoomType
 import com.alarmbot.model.FOLDING_TEXT
 import com.alarmbot.engine.model.Command
@@ -18,7 +18,7 @@ import com.alarmbot.engine.model.UpdateKakaoMembers
 import com.alarmbot.engine.usecase.UseCasePoint
 import com.alarmbot.exec.ShellCommandRunner
 import com.alarmbot.feature.quiz.QuizContent
-import com.alarmbot.kakao.ChatMembersObserver
+import com.alarmbot.core.kakao.ChatMembersObserver
 import com.alarmbot.storage.database.member.model.MemberData
 
 /** Executes non-text commands; text responses are delegated to the registry. */

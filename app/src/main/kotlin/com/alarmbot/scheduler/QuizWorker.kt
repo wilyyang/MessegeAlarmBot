@@ -4,8 +4,8 @@ import android.content.Context
 import android.content.Intent
 import androidx.work.Worker
 import androidx.work.WorkerParameters
-import com.alarmbot.notification.AlarmBotNotificationListenerService
-import com.alarmbot.diagnostics.logging.Logger
+import com.alarmbot.core.notification.AlarmBotNotificationListenerService
+import com.alarmbot.util.logging.Logger
 
 class QuizStartWorker(context: Context, params: WorkerParameters) : Worker(context, params) {
 

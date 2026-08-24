@@ -1,13 +1,12 @@
-package com.alarmbot.kakao
+package com.alarmbot.core.kakao
 
 import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
-import android.os.Environment
 import android.os.FileObserver
 import com.alarmbot.model.ChatRoomType
 import com.alarmbot.model.DECRYPT_MEMBER_KEY
-import com.alarmbot.kakao.model.ChatMember
-import com.alarmbot.diagnostics.logging.Logger
+import com.alarmbot.core.kakao.model.ChatMember
+import com.alarmbot.util.logging.Logger
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job

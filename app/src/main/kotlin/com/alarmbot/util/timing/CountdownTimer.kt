@@ -1,6 +1,6 @@
-package com.alarmbot.timing
+package com.alarmbot.util.timing
 
-import com.alarmbot.diagnostics.logging.Logger
+import com.alarmbot.util.logging.Logger
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import kotlin.time.Duration.Companion.milliseconds

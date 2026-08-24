@@ -6,7 +6,7 @@ import com.alarmbot.model.TEMP_PROFILE_TYPE
 import com.alarmbot.model.inNotTalkType
 import com.alarmbot.engine.model.AdminRoomTextResponse
 import com.alarmbot.engine.model.Command
-import com.alarmbot.kakao.model.ChatMember
+import com.alarmbot.core.kakao.model.ChatMember
 import com.alarmbot.storage.database.member.dao.MemberDatabaseDao
 import com.alarmbot.storage.database.member.model.ChatProfileData
 import com.alarmbot.storage.database.member.model.MemberData

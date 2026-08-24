@@ -1,4 +1,4 @@
-package com.alarmbot.notification
+package com.alarmbot.core.notification
 
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -10,7 +10,7 @@ import android.content.IntentFilter
 import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
 import androidx.core.app.NotificationCompat
-import com.alarmbot.diagnostics.logging.Logger
+import com.alarmbot.util.logging.Logger
 import com.alarmbot.engine.CommandProcessor
 import com.alarmbot.engine.CommandProcessorEntryPoint
 import com.alarmbot.engine.model.Command

@@ -1,6 +1,6 @@
 package com.alarmbot.engine
 
-import com.alarmbot.diagnostics.logging.Logger
+import com.alarmbot.util.logging.Logger
 import com.alarmbot.model.Rank
 import com.alarmbot.engine.model.AdminRoomTextResponse
 import com.alarmbot.engine.model.Command

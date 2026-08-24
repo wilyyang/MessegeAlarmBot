@@ -1,4 +1,4 @@
-package com.alarmbot.timing
+package com.alarmbot.util.timing
 
 import java.text.SimpleDateFormat
 import java.util.Date
