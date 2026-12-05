@@ -24,7 +24,10 @@ class QuizContent(
 
     override suspend fun request(message: Message) {
         val user = memberDatabaseDao.getMember(message.userId).getOrNull(0)
-        if (message.type == ChatRoomType.GroupRoom1 && isActive) {
+        // Compare room keys, not types: group and admin keys may be the same room
+        // (e.g. while testing), and a message only gets the first matching type.
+        val roomKey = message.type.roomKey
+        if (roomKey == ChatRoomType.GroupRoom1.roomKey && isActive) {
             if (message is Message.Talk && user != null) {
                 if (isQuiz) {
                     currentQuiz?.let { quiz ->
@@ -36,7 +39,8 @@ class QuizContent(
                     }
                 }
             }
-        } else if (message.type == ChatRoomType.AdminRoom) {
+        }
+        if (roomKey == ChatRoomType.AdminRoom.roomKey) {
             if (message is Message.Talk) {
                 when {
                     message.text.startsWith(QuizKeyword.ADD_PREFIX) -> addQuiz(message)

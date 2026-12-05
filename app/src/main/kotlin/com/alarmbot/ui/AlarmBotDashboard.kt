@@ -37,10 +37,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 
-private const val DEFAULT_GROUP_1_KEY = 18492127121073519L
-private const val DEFAULT_GROUP_2_KEY = 18492127121073519L
-private const val DEFAULT_ADMIN_KEY = 18492127876140416L
-private const val DEFAULT_SUPER_ADMIN_ME = 5649562068227457235L
+private const val DEFAULT_GROUP_1_KEY = 18499647612739292L
+private const val DEFAULT_GROUP_2_KEY = 18491613506805535L
+private const val DEFAULT_ADMIN_KEY = 18495231583711317L
+private const val DEFAULT_SUPER_ADMIN_ME = 5643138741366519931L
 
 @Volatile var GROUP_1_KEY_APPLIED: Long = DEFAULT_GROUP_1_KEY
 @Volatile var GROUP_2_KEY_APPLIED: Long = DEFAULT_GROUP_2_KEY

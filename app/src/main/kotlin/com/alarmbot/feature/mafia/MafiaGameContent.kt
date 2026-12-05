@@ -784,7 +784,10 @@ class MafiaGameContent(
     private suspend fun endGame() {
         timer.stop()
         agentUserRoomKey = null
-        commandChannel.send(makeGroupCommand(text = MafiaMessages.missionReveal(metaData.mission)))
+        // The initial End state is emitted on startup; only reveal after a real game.
+        if (metaData.isStart) {
+            commandChannel.send(makeGroupCommand(text = MafiaMessages.missionReveal(metaData.mission)))
+        }
         metaData = MafiaPlayMetaData()
     }
 

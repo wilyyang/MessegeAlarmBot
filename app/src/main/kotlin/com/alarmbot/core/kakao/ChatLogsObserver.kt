@@ -34,7 +34,9 @@ data class ColumnIndex(
     val attachment : Int,
     val createdAt : Int,
     val deletedAt : Int,
-    val v : Int
+    val v : Int,
+    /** Optional: only present on Kakao versions with thread (댓글) support. */
+    val threadId : Int
 )
 
 class ChatLogsObserver(
@@ -68,7 +70,8 @@ class ChatLogsObserver(
                 attachment = getCheckedColumnIndex("attachment"),
                 createdAt = getCheckedColumnIndex("created_at"),
                 deletedAt = getCheckedColumnIndex("deleted_at"),
-                v = getCheckedColumnIndex("v")
+                v = getCheckedColumnIndex("v"),
+                threadId = cursor.getColumnIndex("thread_id")
             )
         }
     }
@@ -181,6 +184,9 @@ class ChatLogsObserver(
             attachment = getString(columnIndex.attachment),
             createdAt = getLong(columnIndex.createdAt),
             deletedAt = getLong(columnIndex.deletedAt),
+            threadId = columnIndex.threadId
+                .takeIf { it >= 0 && !isNull(it) }
+                ?.let(::getLong),
             v = chatMetadata
         )
     }

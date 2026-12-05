@@ -42,6 +42,8 @@ data class ChatLog(
     val attachment: String? = null,
     val createdAt: Long? = null,
     val deletedAt: Long? = null,
+    /** Id of the root message when this log is a thread comment (댓글). */
+    val threadId: Long? = null,
     val clientMessageId: Long? = null,
     val prevId: Long? = null,
     val referer: Int? = null,
@@ -146,7 +148,10 @@ data class ChatLog(
                     userId = userId,
                     userName = userName,
                     text = message!!,
-                    replyMessage = attachmentObject?.src_message,
+                    // A thread comment carries no src_message; its root message is
+                    // what it replies to.
+                    replyMessage = attachmentObject?.src_message
+                        ?: threadId?.let { getLogText(it) }?.takeIf(String::isNotBlank),
                     replyUserId = attachmentObject?.src_userId,
                     mentionIds = attachmentObject?.mentions?.map { it.user_id } ?: listOf()
                 )

@@ -1,7 +1,5 @@
 package com.alarmbot.feature.bot
 
-import com.google.ai.client.generativeai.type.Content
-import com.google.ai.client.generativeai.type.content
 import com.alarmbot.feature.MessageHandler
 import com.alarmbot.feature.bot.AiBotConfig.BOT_ID
 import com.alarmbot.feature.bot.AiBotConfig.CHAT_BOT_ID
@@ -22,14 +20,14 @@ class BotContent(
     private val memberDatabaseDao : MemberDatabaseDao
 ) : MessageHandler {
     override val contentsName : String = "봇"
-    private val messageCache : MutableList<Content> = mutableListOf()
+    private val messageCache : MutableList<ChatTurn> = mutableListOf()
 
     override suspend fun request(message : Message) {
         val user = memberDatabaseDao.getMember(message.userId).getOrNull(0)
         if (message.type == ChatRoomType.GroupRoom1 && message is Message.Talk
             && message.userId != BOT_ID && message.userId != CHAT_BOT_ID && user != null
         ) {
-            messageCache += content { role = AiBotConfig.ROLE_USER; text("#${user.latestName}# ${message.text.take(MESSAGE_TEXT_LIMIT)}") }
+            messageCache += ChatTurn(AiBotConfig.ROLE_USER, "#${user.latestName}# ${message.text.take(MESSAGE_TEXT_LIMIT)}")
             while (messageCache.size > AiBotConfig.MAX_MESSAGE_SIZE) {
                 messageCache.removeAt(0)
             }
@@ -66,14 +64,13 @@ class BotContent(
 
     private suspend fun handleBotQuestion(question : String) : String? {
         try {
-            val chat = generativeModel.startChat(
-                history = listOf(BotMessages.systemPrompt) + messageCache
-            )
-            val response = chat.sendMessage(question)
-            val replyText = response.text?.trim().orEmpty()
+            val replyText = GeminiClient.generate(
+                BotMessages.systemPrompt,
+                messageCache + ChatTurn(AiBotConfig.ROLE_USER, question)
+            ).orEmpty()
 
             if (replyText.isNotEmpty()) {
-                messageCache += content { role = AiBotConfig.ROLE_MODEL; text(replyText) }
+                messageCache += ChatTurn(AiBotConfig.ROLE_MODEL, replyText)
                 return replyText
             }
         } catch (e : Exception) {
@@ -84,12 +81,10 @@ class BotContent(
 
     private suspend fun handleBotSummaryQuestion(question : String) : String? {
         try {
-            val chat = generativeModel.startChat(
-                history = listOf(BotMessages.summaryPrompt) + messageCache
+            return GeminiClient.generate(
+                BotMessages.summaryPrompt,
+                messageCache + ChatTurn(AiBotConfig.ROLE_USER, question)
             )
-            val response = chat.sendMessage(question)
-            val replyText = response.text?.trim().orEmpty()
-            return replyText
         } catch (e : Exception) {
             Logger.e("[ai.error] ${e.message}")
         }

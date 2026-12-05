@@ -24,11 +24,15 @@ class ChatReplyActionRegistry(private val context: Context) {
 
     fun register(room: ChatRoomKey, action: Notification.Action) {
         Logger.d("[reply.register] room=${room.roomKey} title=${action.title} inputs=${action.remoteInputs?.size ?: 0}")
-        when (room.roomKey.toLongOrNull()) {
-            ChatRoomType.GroupRoom1.roomKey -> group1Action = action
-            ChatRoomType.GroupRoom2.roomKey -> group2Action = action
-            ChatRoomType.AdminRoom.roomKey -> adminAction = action
-            else -> roomActions[room.roomKey] = action
+        // Group/admin keys may point to the same room (e.g. while testing),
+        // so every matching slot is updated rather than only the first.
+        val key = room.roomKey.toLongOrNull()
+        if (key == ChatRoomType.GroupRoom1.roomKey) group1Action = action
+        if (key == ChatRoomType.GroupRoom2.roomKey) group2Action = action
+        if (key == ChatRoomType.AdminRoom.roomKey) adminAction = action
+        roomActions[room.roomKey] = action
+        if (!room.isGroupConversation && room.roomName.isNotBlank()) {
+            roomActions[room.roomName] = action
         }
     }
 
